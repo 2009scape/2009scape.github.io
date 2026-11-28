@@ -4,8 +4,19 @@
     <meta name="viewport" content="width=1024, initial-scale=1.0">
     <meta http-equiv="Content-Language" content="en,English">
     <meta name="keywords" content="RSPS, Open Source, 2009scape, Osrs, Oldschool Runescape, Runescape, zezima">
-    <meta name="description"
-        content="2009Scape - Play Runescape from 2009. Multiplayer and free forever.">
+    {%- assign description = '2009Scape - Play Runescape from 2009. Multiplayer and free forever.' %}
+    <meta name="description" content="{{ description | escape }}">
+    {%- if page.share_image %}
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:title" content="{{ site.title | escape }} - {{ page.title | escape }}">
+    <meta property="og:description" content="{{ description | escape }}">
+    <meta property="og:image" content="{{ page.share_image.path | absolute_url }}">
+    <meta property="og:image:width" content="{{ page.share_image.width }}">
+    <meta property="og:image:height" content="{{ page.share_image.height }}">
+    <meta property="og:image:alt" content="{{ page.share_image.alt | escape }}">
+    <meta name="twitter:card" content="summary_large_image">
+    {%- endif %}
     <!--2010 GLOBAL CSS-->
     <style type="text/css">
         /*\*/

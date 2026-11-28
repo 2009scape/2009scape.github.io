@@ -1,4 +1,5 @@
 title: 2009scape
+url: https://2009scape.org
 encoding: UTF-8
 exclude: [serve.bat, serve.sh, parse.py, README.md]
 include: [".well-known"]
