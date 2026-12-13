@@ -64,7 +64,7 @@
                       <div class="msgcreator uname">
                         {{ page.authors }}
                       </div>
-                      <img alt="" class="avatar" src="/services/m=avatar-rs/{{ page.avatar }}">
+                      {% if page.avatar %}<img alt="" class="avatar" src="/services/m=avatar-rs/{{ page.avatar }}">{% endif %}
                       <div class="modtype">{{ page.modtype }}</div>
                       <div class="msgcommands">
                         <br>

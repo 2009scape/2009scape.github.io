@@ -1,0 +1,19 @@
+name: Check internal links
+
+on: [pull_request]
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/jekyll-build-pages@v1
+      # --fallback-extensions html: GitHub Pages serves /page as /page.html
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --offline --no-progress
+            --root-dir ${{ github.workspace }}/_site
+            --index-files index.html
+            --fallback-extensions html
+            '_site/**/*.html'

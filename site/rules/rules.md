@@ -16,7 +16,7 @@ This especially includes racist or sexist remarks, with a minimum punishment of 
 ### 2. Requests for assistance must go via the Discord server.
 
 Do not message staff directly unless it is an emergency or you are reporting another user.
-If you have any questions, be sure to check the [FAQ](/site/help/faq.html) first, common issues can be quickly resolved with the information provided.
+If you have any questions, be sure to check the [FAQ](https://forum.2009scape.org/viewtopic.php?t=2-faq-check-here-first) first, common issues can be quickly resolved with the information provided.
 There are dedicated channels for receiving support in the Discord server.
 
 ### 3. Exploitation of bugs is strictly prohibited.
