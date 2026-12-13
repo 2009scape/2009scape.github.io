@@ -5,3 +5,13 @@ exclude: [serve.bat, serve.sh, parse.py, README.md]
 include: [".well-known"]
 
 permalink: /:categories/:year-:month-:day-:title:output_ext
+
+plugins: [jekyll-sitemap]
+# Redirects and the 2010 Grand Exchange mirror (noindex) don't belong in the sitemap
+defaults:
+  - scope: {path: "services/m=itemdb_rs"}
+    values: {sitemap: false}
+  - scope: {path: "services/m=news/archives"}
+    values: {sitemap: false}
+  - scope: {path: "updates/latest.html"}
+    values: {sitemap: false}
