@@ -1,6 +1,39 @@
 var hiscores = hiscores || {};
+var params = {}
 
-hiscores.apiURL = "https://api.codetabs.com/v1/proxy?quest=http://api.2009scape.org:3000";
+/**
+ * URL ?player=guthix will result in object obj["player"] = "guthix"
+ * In the same example params["page"] would yield an undefined value
+ */
+function getParams()
+{
+	let searches = window.location.search.split("?").slice(1);
+	var params = {};
+
+	// Since there is a non-zero chance that the URLs get fixed at one point
+	// we also might as well support the "&" delimiters
+	for (let i = 0; i < searches.length; i += 1)
+	{
+		let search = searches[i];
+		if (search.indexOf("&") != -1)
+		{
+			searches.push(...search.split("&"))
+			searches.splice(i, 1);
+		}
+	}
+
+	for (let i = 0; i < searches.length; i += 1)
+	{
+		let param = searches[i].split("=");
+		params[ param[0] ] = param[1];
+	}
+
+	return params;
+}
+
+params = getParams();
+
+hiscores.apiURL = "https://api.2009scape.org:3060";
 
 hiscores.sName = [
     "Attack",
@@ -26,7 +59,8 @@ hiscores.sName = [
     "Runecrafting",
     "Hunter",
     "Construction",
-    "Summoning"
+    "Summoning",
+    "Overall"
 ]
 
 
@@ -91,8 +125,7 @@ hiscores.initalizeRightsideButtons = (loc = "hiscores") => {
     document.getElementById("search_rank_submit").addEventListener("click", function (e) {
         e.preventDefault();
         if (document.getElementById('search_rank').value) {
-            hiscores.loadUserTable(hiscores.defaultTableData[document.getElementById('search_rank').value - 1].username)
-            hiscores.setHeadSkillText(hiscores.defaultTableData[document.getElementById('search_rank').value - 1].username + "'s ");
+            hiscores.loadUserTableByRank(document.getElementById('search_rank').value);
         }
         else {
             hiscores.loadDefaultHSTable();
@@ -105,7 +138,7 @@ hiscores.initalizeRightsideButtons = (loc = "hiscores") => {
         const ultironparam = `?ultiron=${document.getElementById('check_ultiron').checked}`;
         const hcironparam = `?hciron=${document.getElementById('check_hciron').checked}`;
         const maxXP = `?maxXP=${document.getElementById("maxXP").value}`;
-        const world = `?world=${getParam("world")}`;
+        const world = `?world=${params.world}`;
         window.location.replace(`./${loc}.html${ironparam}${ultironparam}${hcironparam}${maxXP}${world}`);
     });
 
@@ -141,27 +174,27 @@ hiscores.addSkillsAndActivityFilters = () => {
 hiscores.filter = (result) => {
     return result.filter(result => {
         // No filters
-        if (!getParam("iron")) {
+        if (!params.iron) {
             return true;
         }
 
-        if (Number(result.exp_multiplier) > Number(getParam("maxXP"))) {
+        if (Number(result.exp_multiplier) > Number(params.maxXP)) {
             return false;
         }
 
         // If all ironman filters are false, show everyone (only filter by exp)
-        if (getParam("iron") === "false" && getParam("ultiron") === "false" && getParam("hciron") === "false") {
+        if (params.iron === "false" && params.ultiron === "false" && params.hciron === "false") {
             return true;
         }
 
         // If some ironman filters are true, only show those
-        if (getParam("iron") === "true" && result.iron_mode == 1) {
+        if (params.iron === "true" && result.iron_mode == 1) {
             return true;
         }
-        if (getParam("hciron") === "true" && result.iron_mode == 2) {
+        if (params.hciron === "true" && result.iron_mode == 2) {
             return true;
         }
-        if (getParam("ultiron") === "true" && result.iron_mode == 3) {
+        if (params.ultiron === "true" && result.iron_mode == 3) {
             return true;
         }
 
@@ -170,9 +203,9 @@ hiscores.filter = (result) => {
 }
 
 hiscores.getFiltersAsURLparams = () => {
-    let params = getParam("iron") ? `?iron=${getParam("iron")}?hciron=${getParam("hciron")}?ultiron=${getParam("ultiron")}?maxXP=${getParam("maxXP")}` : "";
-    params += getParam("world") ? `?world=${getParam("world")}` : "";
-    return params;
+    let paramz = params.iron ? `?iron=${params.iron}?hciron=${params.hciron}?ultiron=${params.ultiron}?maxXP=${params.maxXP}` : "";
+    paramz += params.world ? `?world=${params.world}` : "";
+    return paramz;
 }
 
 hiscores.formatName = (name, ironStatus = 0, xpRate, aposS = false,) => {
@@ -187,7 +220,7 @@ hiscores.formatName = (name, ironStatus = 0, xpRate, aposS = false,) => {
     }
 
     name = hiscores.getIronIcon(ironStatus) + name;
-    if ((getParam("world") === "1" && xpRate != 1) || (getParam("world") === "2" && xpRate != 5)) {
+    if ((params.world === "1" && xpRate != 1) || (params.world === "2" && xpRate != 5)) {
         return name + ` <span style="color: rgba(${Math.max(0, 80 - Math.pow(xpRate, 1.7) * 10)}, 0, 0, 0.4);">${xpRate >= 10 ? Math.round(xpRate) : xpRate}x</span>`;
     }
     return name;
