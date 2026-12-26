@@ -229,7 +229,9 @@
  .row24 {
   background-color: #423419;
  }
-
+ .row25 {
+  background-color: #524120;
+ }
 
 
  .rowp1 {
@@ -492,7 +494,7 @@
   #playerList_back {
    float: left;
    width: 371px;
-   height: 505px;
+   height: 525px;
    margin-right: 5px;
   }
   #table_friend {
@@ -542,7 +544,7 @@
   .arrow_back {
    width: 25px;
    background-color: #3B2B0F;
-   height: 457px;
+   height: 475px;
    float: right;
   }
   #arrow_up {
